@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Process Tree Viewer — Basework</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-gray-950 text-gray-200 min-h-screen font-mono">
+  <div class="max-w-5xl mx-auto px-6 py-10">
+
+    <div class="mb-6">
+      <a href="index.html" class="text-gray-500 text-sm hover:text-gray-300">← tools</a>
+      <h1 class="text-lg font-bold text-gray-100 mt-2">Process Tree Viewer</h1>
+      <p class="text-gray-500 text-xs mt-1">Click any node to see parent–child analysis and ATT&amp;CK mapping.</p>
+    </div>
+
+    <!-- Tree selector -->
+    <div class="mb-6 flex items-center gap-3">
+      <label class="text-xs text-gray-500 uppercase tracking-widest shrink-0">Example tree</label>
+      <select id="tree-selector" class="bg-gray-900 border border-gray-700 text-gray-200 text-sm rounded px-3 py-2 focus:outline-none focus:border-gray-400 w-full max-w-md">
+        <!-- populated by JS -->
+      </select>
+    </div>
+
+    <!-- Tree description -->
+    <p id="tree-description" class="text-xs text-gray-500 mb-5 leading-relaxed max-w-2xl"></p>
+
+    <!-- Legend -->
+    <div class="flex gap-4 mb-5 text-xs">
+      <span><span class="badge-normal">normal</span></span>
+      <span><span class="badge-suspicious">suspicious</span></span>
+      <span><span class="badge-system">system</span></span>
+      <span class="text-gray-600">— click any node for details</span>
+    </div>
+
+    <!-- Main layout: tree + detail panel -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Tree panel -->
+      <div class="border border-gray-800 rounded p-4 bg-gray-900 overflow-x-auto">
+        <div id="tree-container" class="text-sm leading-7">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Detail panel -->
+      <div>
+        <div id="detail-panel">
+          <p class="text-gray-600 text-sm">Select a node to view analysis.</p>
+        </div>
+
+        <!-- Command line display -->
+        <div id="cmdline-wrapper" class="hidden mt-4 border border-gray-800 rounded p-4 bg-gray-900">
+          <div class="detail-label">Command line</div>
+          <pre id="cmdline-display" class="text-xs text-gray-300 whitespace-pre-wrap break-all leading-relaxed"></pre>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Color key note -->
+    <p class="text-gray-700 text-xs mt-6">
+      Node colors indicate assessment relative to expected process ancestry. Green = expected parent–child relationship.
+      Red = anomalous or suspicious relationship — investigate. Blue = kernel/system process with no user-mode parent.
+    </p>
+
+  </div>
+
+  <script src="js/process-tree.js"></script>
+  <script>
+    // ─── State ───────────────────────────────────────────────────────────────
+    let currentTree = null;
+    let selectedNodeId = null;
+
+    // ─── Initialise selector ─────────────────────────────────────────────────
+    const selector = document.getElementById('tree-selector');
+    TREES.forEach((tree, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = tree.title;
+      selector.appendChild(opt);
+    });
+
+    selector.addEventListener('change', () => {
+      loadTree(parseInt(selector.value, 10));
+    });
+
+    function loadTree(index) {
+      currentTree = TREES[index];
+      selectedNodeId = null;
+      document.getElementById('tree-description').textContent = currentTree.description;
+      renderTree(currentTree.root, document.getElementById('tree-container'));
+      clearDetail();
+    }
+
+    // ─── Tree rendering ───────────────────────────────────────────────────────
+    function renderTree(root, container) {
+      container.innerHTML = '';
+      container.appendChild(buildNodeEl(root, 0));
+    }
+
+    function buildNodeEl(node, depth) {
+      const wrapper = document.createElement('div');
+
+      // Node row
+      const row = document.createElement('div');
+      row.style.display = 'flex';
+      row.style.alignItems = 'center';
+      row.style.gap = '0.25rem';
+
+      // Connector prefix (skip for root)
+      if (depth > 0) {
+        const connector = document.createElement('span');
+        connector.style.color = '#374151';
+        connector.style.userSelect = 'none';
+        connector.textContent = '└─ ';
+        row.appendChild(connector);
+      }
+
+      const nodeEl = document.createElement('span');
+      nodeEl.className = `tree-node status-${node.status}`;
+      nodeEl.textContent = node.name;
+      if (node.pid !== undefined) {
+        const pidSpan = document.createElement('span');
+        pidSpan.style.color = '#4b5563';
+        pidSpan.style.fontSize = '0.7rem';
+        pidSpan.style.marginLeft = '0.35rem';
+        pidSpan.textContent = `[${node.pid}]`;
+        nodeEl.appendChild(pidSpan);
+      }
+      nodeEl.dataset.nodeId = node.id;
+      nodeEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectNode(node);
+      });
+
+      row.appendChild(nodeEl);
+      wrapper.appendChild(row);
+
+      // Children
+      if (node.children && node.children.length > 0) {
+        const childContainer = document.createElement('div');
+        childContainer.className = 'tree-children';
+        node.children.forEach(child => {
+          childContainer.appendChild(buildNodeEl(child, depth + 1));
+        });
+        wrapper.appendChild(childContainer);
+      }
+
+      return wrapper;
+    }
+
+    // ─── Detail panel ─────────────────────────────────────────────────────────
+    function selectNode(node) {
+      // Deselect previous
+      if (selectedNodeId) {
+        const prev = document.querySelector(`[data-node-id="${selectedNodeId}"]`);
+        if (prev) prev.classList.remove('selected');
+      }
+
+      // Select new
+      const el = document.querySelector(`[data-node-id="${node.id}"]`);
+      if (el) el.classList.add('selected');
+      selectedNodeId = node.id;
+
+      renderDetail(node);
+    }
+
+    function renderDetail(node) {
+      const panel = document.getElementById('detail-panel');
+      const info = node.info;
+
+      const statusBadgeClass = {
+        normal:     'badge-normal',
+        suspicious: 'badge-suspicious',
+        system:     'badge-system'
+      }[node.status] || 'badge-system';
+
+      const statusLabel = {
+        normal:     'Normal',
+        suspicious: 'Suspicious',
+        system:     'System'
+      }[node.status];
+
+      let html = `
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-base font-bold text-gray-100">${escHtml(node.name)}</span>
+          <span class="${statusBadgeClass}">${statusLabel}</span>
+          ${node.info.attackId ? `<span class="attack-id">${escHtml(node.info.attackId)}</span>` : ''}
+        </div>
+      `;
+
+      if (node.pid !== undefined) {
+        html += `<div class="detail-label">PID (illustrative)</div><div class="detail-value">${node.pid}</div>`;
+      }
+
+      html += `<div class="detail-label">Expected parent</div><div class="detail-value">${escHtml(info.expectedParent)}</div>`;
+      html += `<div class="detail-label">Analysis</div><div class="detail-value" style="color:${node.status === 'suspicious' ? 'var(--color-suspicious)' : 'var(--color-neutral)'}">${escHtml(info.note)}</div>`;
+
+      if (node.info.attackId) {
+        html += `<div class="detail-label">ATT&amp;CK</div><div class="detail-value"><a href="https://attack.mitre.org/techniques/${node.info.attackId.replace('.','/')}/" target="_blank" rel="noopener" class="text-purple-400 hover:underline">${escHtml(node.info.attackId)} ↗</a></div>`;
+      }
+
+      panel.innerHTML = html;
+
+      // Command line
+      const cmdWrapper = document.getElementById('cmdline-wrapper');
+      const cmdDisplay = document.getElementById('cmdline-display');
+      if (node.cmd) {
+        cmdDisplay.textContent = node.cmd;
+        cmdWrapper.classList.remove('hidden');
+      } else {
+        cmdWrapper.classList.add('hidden');
+      }
+    }
+
+    function clearDetail() {
+      document.getElementById('detail-panel').innerHTML =
+        '<p class="text-gray-600 text-sm">Select a node to view analysis.</p>';
+      document.getElementById('cmdline-wrapper').classList.add('hidden');
+    }
+
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ─── Boot ─────────────────────────────────────────────────────────────────
+    loadTree(0);
+  </script>
+</body>
+</html>

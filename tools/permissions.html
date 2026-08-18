@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unix Permission Calculator — Basework</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-gray-950 text-gray-200 min-h-screen font-mono">
+  <div class="max-w-2xl mx-auto px-6 py-10">
+
+    <div class="mb-6">
+      <a href="index.html" class="text-gray-500 text-sm hover:text-gray-300">← tools</a>
+      <h1 class="text-lg font-bold text-gray-100 mt-2">Unix Permission Calculator</h1>
+      <p class="text-gray-500 text-xs mt-1">Toggle bits. Output updates live.</p>
+    </div>
+
+    <!-- Special permissions -->
+    <div class="mb-5">
+      <div class="text-xs text-gray-500 uppercase tracking-widest mb-2">Special Bits</div>
+      <div class="flex gap-3">
+        <div class="perm-toggle special-toggle flex-1" id="toggle-setuid" onclick="toggleBit('setuid')">
+          <input type="checkbox" id="setuid" />
+          <span class="perm-label">S</span>
+          <span class="perm-sublabel">setuid (4000)</span>
+        </div>
+        <div class="perm-toggle special-toggle flex-1" id="toggle-setgid" onclick="toggleBit('setgid')">
+          <input type="checkbox" id="setgid" />
+          <span class="perm-label">G</span>
+          <span class="perm-sublabel">setgid (2000)</span>
+        </div>
+        <div class="perm-toggle special-toggle flex-1" id="toggle-sticky" onclick="toggleBit('sticky')">
+          <input type="checkbox" id="sticky" />
+          <span class="perm-label">T</span>
+          <span class="perm-sublabel">sticky (1000)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- rwx grid -->
+    <div class="mb-6">
+      <div class="grid grid-cols-3 gap-2 mb-2">
+        <div class="text-xs text-gray-500 uppercase tracking-widest text-center">Owner</div>
+        <div class="text-xs text-gray-500 uppercase tracking-widest text-center">Group</div>
+        <div class="text-xs text-gray-500 uppercase tracking-widest text-center">Other</div>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <!-- Owner -->
+        <div class="perm-group" id="group-owner">
+          <div class="perm-toggle" id="toggle-or" onclick="toggleBit('or')">
+            <input type="checkbox" id="or" />
+            <span class="perm-label">r</span>
+            <span class="perm-sublabel">read</span>
+          </div>
+          <div class="perm-toggle" id="toggle-ow" onclick="toggleBit('ow')">
+            <input type="checkbox" id="ow" />
+            <span class="perm-label">w</span>
+            <span class="perm-sublabel">write</span>
+          </div>
+          <div class="perm-toggle" id="toggle-ox" onclick="toggleBit('ox')">
+            <input type="checkbox" id="ox" />
+            <span class="perm-label">x</span>
+            <span class="perm-sublabel">exec</span>
+          </div>
+        </div>
+        <!-- Group -->
+        <div class="perm-group" id="group-group">
+          <div class="perm-toggle" id="toggle-gr" onclick="toggleBit('gr')">
+            <input type="checkbox" id="gr" />
+            <span class="perm-label">r</span>
+            <span class="perm-sublabel">read</span>
+          </div>
+          <div class="perm-toggle" id="toggle-gw" onclick="toggleBit('gw')">
+            <input type="checkbox" id="gw" />
+            <span class="perm-label">w</span>
+            <span class="perm-sublabel">write</span>
+          </div>
+          <div class="perm-toggle" id="toggle-gx" onclick="toggleBit('gx')">
+            <input type="checkbox" id="gx" />
+            <span class="perm-label">x</span>
+            <span class="perm-sublabel">exec</span>
+          </div>
+        </div>
+        <!-- Other -->
+        <div class="perm-group" id="group-other">
+          <div class="perm-toggle" id="toggle-tr" onclick="toggleBit('tr')">
+            <input type="checkbox" id="tr" />
+            <span class="perm-label">r</span>
+            <span class="perm-sublabel">read</span>
+          </div>
+          <div class="perm-toggle" id="toggle-tw" onclick="toggleBit('tw')">
+            <input type="checkbox" id="tw" />
+            <span class="perm-label">w</span>
+            <span class="perm-sublabel">write</span>
+          </div>
+          <div class="perm-toggle" id="toggle-tx" onclick="toggleBit('tx')">
+            <input type="checkbox" id="tx" />
+            <span class="perm-label">x</span>
+            <span class="perm-sublabel">exec</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Output -->
+    <div class="border border-gray-700 rounded p-5 bg-gray-900">
+      <div class="flex items-baseline gap-6 mb-4">
+        <div>
+          <div class="text-xs text-gray-500 uppercase tracking-widest mb-1">Symbolic</div>
+          <div class="output-symbolic" id="symbolic-output">----------</div>
+        </div>
+        <div>
+          <div class="text-xs text-gray-500 uppercase tracking-widest mb-1">Octal</div>
+          <div class="output-octal" id="octal-output">0000</div>
+        </div>
+      </div>
+      <div class="text-xs text-gray-500 uppercase tracking-widest mb-1">Description</div>
+      <div class="text-sm text-gray-300 leading-relaxed" id="desc-output">No permissions set.</div>
+    </div>
+
+    <!-- Quick reference -->
+    <div class="mt-8">
+      <div class="text-xs text-gray-500 uppercase tracking-widest mb-3">Common values</div>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <button class="preset-btn text-left px-3 py-2 border border-gray-700 rounded hover:border-gray-500 bg-gray-900" onclick="setPreset(6,4,4,false,false,false)">644 — files (owner rw, group/other r)</button>
+        <button class="preset-btn text-left px-3 py-2 border border-gray-700 rounded hover:border-gray-500 bg-gray-900" onclick="setPreset(7,5,5,false,false,false)">755 — dirs / executables</button>
+        <button class="preset-btn text-left px-3 py-2 border border-gray-700 rounded hover:border-gray-500 bg-gray-900" onclick="setPreset(7,0,0,false,false,false)">700 — owner only</button>
+        <button class="preset-btn text-left px-3 py-2 border border-gray-700 rounded hover:border-gray-500 bg-gray-900" onclick="setPreset(6,0,0,false,false,false)">600 — private files (SSH keys, etc.)</button>
+        <button class="preset-btn text-left px-3 py-2 border border-gray-700 rounded hover:border-gray-500 bg-gray-900" onclick="setPreset(7,5,5,true,false,false)">4755 — setuid executable</button>
+        <button class="preset-btn text-left px-3 py-2 border border-gray-700 rounded hover:border-gray-500 bg-gray-900" onclick="setPreset(7,7,7,false,false,true)">1777 — sticky (e.g. /tmp)</button>
+        <button class="preset-btn text-left px-3 py-2 border border-gray-700 rounded hover:border-gray-500 bg-gray-900 col-span-2 text-red-400 border-red-900" onclick="setPreset(7,7,7,false,false,false)">777 — world-writable (dangerous in web roots)</button>
+      </div>
+    </div>
+
+  </div>
+  <script src="js/permissions.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+/* Basework tools — supplemental styles (Tailwind via CDN handles layout) */
+
+:root {
+  --color-normal:     #4ade80; /* green-400 */
+  --color-suspicious: #f87171; /* red-400   */
+  --color-system:     #93c5fd; /* blue-300  */
+  --color-neutral:    #d1d5db; /* gray-300  */
+  --color-muted:      #6b7280; /* gray-500  */
+  --color-bg:         #030712; /* gray-950  */
+  --color-surface:    #111827; /* gray-900  */
+  --color-border:     #374151; /* gray-700  */
+}
+
+body {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  background-color: var(--color-bg);
+}
+
+/* Tool cards on index page */
+.tool-card {
+  background-color: var(--color-surface);
+}
+
+/* Permission calculator */
+.perm-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.perm-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.perm-toggle:hover {
+  border-color: #6b7280;
+}
+
+.perm-toggle.active {
+  border-color: var(--color-normal);
+  background: #052e16;
+}
+
+.perm-toggle input[type="checkbox"] {
+  display: none;
+}
+
+.perm-label {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  transition: color 0.15s;
+}
+
+.perm-toggle.active .perm-label {
+  color: var(--color-normal);
+}
+
+.perm-sublabel {
+  font-size: 0.65rem;
+  color: var(--color-muted);
+  margin-top: 0.25rem;
+}
+
+.special-toggle.active {
+  border-color: #fb923c; /* orange-400 */
+  background: #1c0f00;
+}
+
+.special-toggle.active .perm-label {
+  color: #fb923c;
+}
+
+/* Output display */
+.output-symbolic {
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+  color: var(--color-normal);
+}
+
+.output-octal {
+  font-size: 1.5rem;
+  color: #fb923c;
+}
+
+/* Process tree */
+.tree-node {
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 3px;
+  display: inline-block;
+  transition: background 0.1s;
+  white-space: nowrap;
+}
+
+.tree-node:hover {
+  background: #1f2937;
+}
+
+.tree-node.status-normal {
+  color: var(--color-normal);
+}
+
+.tree-node.status-suspicious {
+  color: var(--color-suspicious);
+}
+
+.tree-node.status-system {
+  color: var(--color-system);
+}
+
+.tree-node.selected {
+  background: #1f2937;
+  outline: 1px solid var(--color-border);
+}
+
+.tree-children {
+  margin-left: 1.5rem;
+  border-left: 1px solid #1f2937;
+  padding-left: 0.75rem;
+}
+
+/* Detail panel */
+#detail-panel {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface);
+  padding: 1rem;
+  min-height: 120px;
+}
+
+.detail-label {
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.2rem;
+}
+
+.detail-value {
+  font-size: 0.85rem;
+  color: var(--color-neutral);
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.badge-normal {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  background: #052e16;
+  color: var(--color-normal);
+  border: 1px solid #166534;
+}
+
+.badge-suspicious {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  background: #2d0a0a;
+  color: var(--color-suspicious);
+  border: 1px solid #7f1d1d;
+}
+
+.badge-system {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  background: #0c1a2e;
+  color: var(--color-system);
+  border: 1px solid #1e3a5f;
+}
+
+.attack-id {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  background: #1a0a2e;
+  color: #c084fc;
+  border: 1px solid #6b21a8;
+  margin-left: 0.5rem;
+}
