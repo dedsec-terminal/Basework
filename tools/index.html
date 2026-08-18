@@ -7,29 +7,71 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body class="bg-gray-950 text-gray-200 min-h-screen font-mono">
   <div class="max-w-3xl mx-auto px-6 py-12">
-    <h1 class="text-xl font-bold text-gray-100 mb-1">Basework — Interactive Tools</h1>
-    <p class="text-gray-500 text-sm mb-10">Static, no build step. Works offline. <a href="../README.md" class="text-blue-400 hover:underline">Back to docs</a></p>
+
+    <h1 class="text-xl font-bold text-gray-100 mb-1">
+      Basework — Interactive Tools
+    </h1>
+
+    <p class="text-gray-500 text-sm mb-10">
+      Practical interactive tools for security concepts.
+      <a
+        href="https://github.com/dedsec-terminal/Basework"
+        class="text-blue-400 hover:underline"
+      >Back to GitHub</a>
+    </p>
 
     <div class="grid gap-6">
-      <a href="docs.html" class="tool-card block border border-gray-700 rounded p-6 hover:border-gray-400 transition-colors">
-        <div class="text-base font-semibold text-gray-100 mb-1">Knowledge Base Viewer</div>
-        <div class="text-sm text-gray-400">Client-side markdown renderer for the complete Basework analyst reference documentation.</div>
+
+      <a
+        href="docs.html"
+        class="tool-card block border border-gray-700 rounded p-6 hover:border-gray-400 transition-colors"
+      >
+        <div class="text-base font-semibold text-gray-100 mb-1">
+          Knowledge Base Viewer
+        </div>
+        <div class="text-sm text-gray-400">
+          Browse the Basework knowledge base.
+        </div>
       </a>
 
-      <a href="permissions.html" class="tool-card block border border-gray-700 rounded p-6 hover:border-gray-400 transition-colors">
-        <div class="text-base font-semibold text-gray-100 mb-1">Unix Permission Calculator</div>
-        <div class="text-sm text-gray-400">Toggle rwx bits for owner / group / other and special permissions (setuid, setgid, sticky). Live symbolic string and octal output.</div>
+      <a
+        href="permissions.html"
+        class="tool-card block border border-gray-700 rounded p-6 hover:border-gray-400 transition-colors"
+      >
+        <div class="text-base font-semibold text-gray-100 mb-1">
+          Unix Permission Calculator
+        </div>
+        <div class="text-sm text-gray-400">
+          Build and decode Unix permissions with rwx bits, special permissions, symbolic notation, and octal output.
+        </div>
       </a>
 
-      <a href="process-tree.html" class="tool-card block border border-gray-700 rounded p-6 hover:border-gray-400 transition-colors">
-        <div class="text-base font-semibold text-gray-100 mb-1">Process Tree Viewer</div>
-        <div class="text-sm text-gray-400">Three pre-built example trees: normal Windows boot/logon, Office macro → shell chain, PPID-spoofing example. Click any node for parent–child analysis and ATT&amp;CK mapping.</div>
+      <a
+        href="process-tree.html"
+        class="tool-card block border border-gray-700 rounded p-6 hover:border-gray-400 transition-colors"
+      >
+        <div class="text-base font-semibold text-gray-100 mb-1">
+          Process Tree Viewer
+        </div>
+        <div class="text-sm text-gray-400">
+          Explore example process trees and inspect parent-child relationships, execution chains, and related MITRE ATT&amp;CK techniques.
+        </div>
       </a>
+
     </div>
 
-    <p class="text-gray-600 text-xs mt-10">Part of the <a href="https://github.com/dedsec-terminal/Basework" class="hover:underline">Basework</a> SOC analyst reference. MIT License.</p>
+    <p class="text-gray-600 text-xs mt-10">
+      Part of the
+      <a
+        href="https://github.com/dedsec-terminal/Basework"
+        class="hover:underline"
+      >Basework</a>
+      security reference. MIT License.
+    </p>
+
   </div>
 </body>
 </html>
