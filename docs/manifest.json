@@ -1,0 +1,22 @@
+[
+  "01-unix-permissions.md",
+  "02-windows-ntfs-permissions.md",
+  "03-windows-file-types.md",
+  "04-dll-types-and-loading.md",
+  "05-threads-and-processes.md",
+  "06-process-tree-construction.md",
+  "07-windows-event-ids.md",
+  "08-sysmon-event-ids.md",
+  "09-event-id-ranges-by-source.md",
+  "10-registry-hives-and-persistence.md",
+  "11-ports-and-protocols.md",
+  "12-http-status-codes.md",
+  "13-mitre-attack-quick-map.md",
+  "14-email-headers-and-phishing-indicators.md",
+  "15-file-hashing-and-identification.md",
+  "16-windows-scheduled-tasks.md",
+  "17-windows-authentication-fundamentals.md",
+  "18-linux-filesystem.md",
+  "19-linux-processes-and-logging.md",
+  "20-security-fundamentals.md"
+]

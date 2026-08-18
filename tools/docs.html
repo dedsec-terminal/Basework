@@ -127,21 +127,7 @@
   <script>
     marked.use({ gfm: true, breaks: true });
 
-    const FILES = [
-      "01-unix-permissions.md",
-      "02-windows-ntfs-permissions.md",
-      "03-windows-file-types.md",
-      "04-dll-types-and-loading.md",
-      "05-threads-and-processes.md",
-      "06-process-tree-construction.md",
-      "07-windows-event-ids.md",
-      "08-sysmon-event-ids.md",
-      "09-event-id-ranges-by-source.md",
-      "10-registry-hives-and-persistence.md",
-      "11-ports-and-protocols.md",
-      "12-http-status-codes.md",
-      "13-mitre-attack-quick-map.md"
-    ];
+    let FILES = [];
 
     const CACHE = {}; // Store { title: string, markdown: string }
 
@@ -159,6 +145,11 @@
 
     async function initialize() {
       try {
+        statusEl.textContent = 'Fetching document manifest...';
+        const manifestRes = await fetch('../docs/manifest.json');
+        if (!manifestRes.ok) throw new Error('Failed to load docs/manifest.json');
+        FILES = await manifestRes.json();
+        
         statusEl.textContent = 'Fetching documents...';
         
         // Fetch all markdown files to extract their H1 titles
