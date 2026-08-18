@@ -36,6 +36,13 @@ The Windows Registry is a hierarchical database that stores low-level settings f
 | `HKLM\SYSTEM\CurrentControlSet\Services\<ServiceName>\Start` | Service start type | System | Startup type: 0=Boot, 1=System, 2=Automatic, 3=Manual, 4=Disabled |
 | `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\<executable>\Debugger` | Launch of the named executable | System-wide | If set, the debugger value is launched instead of the target executable |
 | `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows\AppInit_DLLs` | Load of User32.dll by any process | System-wide | DLLs listed here are injected into every process that loads User32.dll; disabled by Secure Boot in modern Windows |
+| `HKCU\Software\Classes\CLSID\<CLSID>\InprocServer32` | Process loads a COM object | Current user | COM hijacking; overriding system COM objects by placing a custom CLSID in the user hive. The injected DLL is loaded by the process instantiating the COM object (e.g., explorer.exe). |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Lsa\Security Packages` | System boot (lsass.exe startup) | System | LSA authentication packages. DLL is loaded directly into `lsass.exe`. Requires administrator privileges to modify. |
+| `HKLM\SYSTEM\CurrentControlSet\Control\Print\Monitors` | Spooler service start | System | Print monitor persistence. The specified DLL is loaded by the Print Spooler service (`spoolsv.exe`). Often used by APTs due to SYSTEM execution context. |
+| `HKLM\SOFTWARE\Microsoft\Netsh` | Execution of `netsh.exe` | System/User | Netsh helper DLLs. Loaded when netsh is executed. Often requires manual invocation or a scheduled task running netsh to trigger. |
+| `HKLM\SYSTEM\CurrentControlSet\Services\W32Time\TimeProviders` | W32Time service start | Local Service | Time provider DLLs. Loaded by `svchost.exe` hosting the W32Time service. |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon\Notify` | Winlogon events (logon, logoff, lock) | System | Winlogon notification packages. Loaded into `winlogon.exe` on specific state changes. |
+| `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SilentProcessExit` | Process termination | System-wide | Silent Process Exit persistence. Can launch a monitor process (e.g., payload) whenever a specific executable terminates. Pair with IFEO. |
 
 ---
 
@@ -50,6 +57,15 @@ Each persistence mechanism has a predictable manifestation in the process tree. 
 - **Winlogon\Userinit modification** inserts a process into the `userinit.exe` → `explorer.exe` initialization chain. The binary executes as a child of `userinit.exe` before `explorer.exe` starts. An unexpected child of `userinit.exe` that is not `explorer.exe` is an anomaly.
 
 - **Service persistence** manifests as an unexpected binary in the `services.exe` child process list. Cross-reference the `ImagePath` value in the registry against the actual process image path reported by the OS. Mismatches or unrecognized binaries in non-standard paths are anomalies.
+
+- **COM Hijacking** results in the malicious DLL being loaded by the host process requesting the COM object. If `explorer.exe` or `svchost.exe` requests the hijacked CLSID, the malicious code runs within that process's address space. Look for unexpected outgoing network connections or child processes spawning from processes that commonly instantiate COM objects (e.g., `explorer.exe`, `mmc.exe`).
+
+- **LSA Security Packages** force the malicious DLL to load directly into `lsass.exe` at boot. This is extremely sensitive because `lsass.exe` runs as SYSTEM and handles credentials. Anomalous behavior here includes `lsass.exe` making unexpected outbound network connections or spawning child processes (which `lsass.exe` rarely does).
+
+- **Print Monitors** manifest as DLLs loaded by `spoolsv.exe`. Since `spoolsv.exe` runs as SYSTEM and naturally communicates over the network (for printing), it is a prime target for blending in. An anomaly is `spoolsv.exe` spawning unexpected processes like `cmd.exe`, `powershell.exe`, or unknown binaries.
+
+- **Silent Process Exit** execution appears as a monitor process being spawned by `WerFault.exe` (Windows Error Reporting) immediately following the termination of the target process. The monitor process will run with the privileges of the terminating process.
+
 
 ---
 

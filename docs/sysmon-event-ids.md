@@ -96,6 +96,22 @@ Introduced in Sysmon v13.0. Detects process hollowing and process herpaderping �
 
 In a process tree, Event ID 25 indicates that the process represented by an Event ID 1 record may no longer be executing its original image. The `ProcessGuid` in Event ID 25 links back to the Event ID 1 record for the affected process. This breaks the assumption that `Image` in an Event ID 1 record accurately describes what is executing — a process tree reconstructed without accounting for Event ID 25 may misattribute activity.
 
+
+### Event IDs 17 & 18 — Named Pipes (`PipeEvent`)
+
+Named pipes are heavily used for Inter-Process Communication (IPC) and lateral movement (via SMB). 
+- **Event 17 (Created):** Identifies the process creating the pipe server. Look for anomalous pipe names used by C2 frameworks (e.g., Cobalt Strike default pipe names like `\.\pipe\msagent_*`, `\.\pipe\mojo_*` without the corresponding legitimate Chrome processes).
+- **Event 18 (Connected):** Identifies the client connecting to the pipe. When observed across a network, this correlates with SMB lateral movement (PsExec, SMB-based C2 beacons).
+
+### Event IDs 19, 20, & 21 — WMI Persistence (`WmiEvent`)
+
+WMI persistence requires three components, which correspond to these three event IDs:
+1. **Event 19 (WMI Event Filter):** The trigger condition (e.g., system startup, time interval).
+2. **Event 20 (WMI Event Consumer):** The action to execute (e.g., run a script, execute a command line). Often an `ActiveScriptEventConsumer` or `CommandLineEventConsumer`.
+3. **Event 21 (WMI Binding):** The mechanism linking the Filter to the Consumer.
+
+If you see an Event 21, persistence is fully installed. WMI filters and consumers are often encoded or heavily obfuscated. Cross-reference the payload with PowerShell logs (Event 4104) if applicable.
+
 Cross-reference: [`docs/process-tree-construction.md`](process-tree-construction.md)
 
 ---

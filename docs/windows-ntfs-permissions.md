@@ -242,6 +242,79 @@ icacls C:\App\Config\credentials.xml
 
 ---
 
+## 6. Security Descriptor Definition Language (SDDL)
+
+Windows often represents DACLs and SACLs natively as SDDL strings (e.g., in event logs, registry keys, and WMI). An SDDL string compactly encodes the owner, primary group, DACL, and SACL.
+
+### SDDL format structure
+
+```text
+O:owner_sidG:group_sidD:dacl_flags(ace)(ace)S:sacl_flags(ace)(ace)
+```
+
+- **O:** Owner
+- **G:** Primary Group (largely legacy for POSIX subsystem)
+- **D:** DACL
+- **S:** SACL (System Access Control List - used for auditing and Mandatory Integrity Control)
+
+### Reading an ACE string
+
+An ACE within an SDDL string is enclosed in parentheses:
+`(ace_type;ace_flags;rights;object_guid;inherit_object_guid;account_sid)`
+
+**Common ACE types:**
+- `A` - Allow
+- `D` - Deny
+
+**Common Rights:**
+- `FA` - File All (Full Control)
+- `FR` - File Read
+- `FW` - File Write
+- `FX` - File Execute
+
+**Common Account SIDs:**
+- `BA` - Built-in Administrators
+- `SY` - LOCAL SYSTEM
+- `WD` - Everyone (World)
+- `AU` - Authenticated Users
+
+**Example interpretation:**
+`(A;OICI;FA;;;BA)` -> Allow (`A`), Object Inherit & Container Inherit (`OICI`), Full Control (`FA`), for Built-in Administrators (`BA`).
+
+---
+
+## 7. Mandatory Integrity Control (MIC)
+
+Introduced in Windows Vista, MIC operates alongside DACLs to prevent lower-privilege processes from modifying higher-privilege objects.
+
+### Integrity Levels (IL)
+
+1. **System (S-1-16-16384):** `SYSTEM` services.
+2. **High (S-1-16-12288):** Elevated administrator processes.
+3. **Medium (S-1-16-8192):** Standard user processes.
+4. **Low (S-1-16-4096):** Sandboxed processes.
+
+### Write-up policy
+
+The core rule of MIC is **No Write-Up**. A process with a Medium IL cannot write to an object labeled with a High IL, regardless of the DACL permissions. For example, if a file has `Everyone: Full Control` but is labeled with a High IL, a standard user (Medium IL) cannot overwrite it.
+
+### Checking and setting IL
+
+Integrity levels are stored in the object's **SACL**.
+
+```powershell
+# View the Integrity Level of a file using icacls
+icacls C:\Path\To\File.txt
+# Output might show: Mandatory Label\High Mandatory Level:(NW)
+
+# Set an integrity level to Low
+icacls C:\Path\To\File.txt /setintegritylevel Low
+```
+
+The `(NW)` flag stands for **No Write Up**. Other policies include `(NR)` (No Read Up) and `(NX)` (No Execute Up).
+
+---
+
 ## Further Reading
 
 *   [Access Control Lists - Win32 apps | Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists)

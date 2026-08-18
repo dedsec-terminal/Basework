@@ -29,6 +29,21 @@ Windows Event Logs provide a centralized, standardized system for recording syst
 | 4778 | A session was reconnected to a Window Station | Security | RDP/console session reconnect without re-authentication; useful for tracking session activity timeline |
 | 4779 | A session was disconnected from a Window Station | Security | RDP/console session disconnect (session persists); pair with 4778 for full RDP session lifecycle |
 
+### Key Logon Types (Event 4624 / 4625)
+
+| Logon Type | Name | Description & Hunting Context |
+|------------|------|--------------------------------|
+| 2 | Interactive | Physical logon at the console. |
+| 3 | Network | Remote access to a shared folder or IPC$ (e.g., SMB/RPC). Heavily seen during lateral movement (PsExec, WMI). |
+| 4 | Batch | Scheduled tasks executing as a batch job. High volume of unexpected Type 4 logons may indicate persistence. |
+| 5 | Service | Service startup. Legitimate for services.exe. |
+| 7 | Unlock | Screen unlock. |
+| 8 | NetworkCleartext | Logon with cleartext credentials, commonly seen with IIS Basic Authentication. |
+| 9 | NewCredentials | Using `runas /netonly`. Local identity remains the same, but remote connections use new credentials (pass-the-hash artifact). |
+| 10 | RemoteInteractive | Remote Desktop Protocol (RDP) logons. |
+| 11 | CachedInteractive | Logon using cached credentials (domain controller not reachable). |
+
+
 ---
 
 ## Account Management
@@ -59,6 +74,19 @@ Windows Event Logs provide a centralized, standardized system for recording syst
 | 4656 | A handle to an object was requested | Security | Handle request to an audited object; precedes 4663; access granted or denied is recorded |
 
 ---
+
+
+---
+
+## Privilege Use and Token Manipulation
+
+**Log:** Security
+
+| Event ID | Event Name | Log | Description & Notes |
+|----------|------------|-----|---------------------|
+| 4673 | A privileged service was called | Security | High-value privilege usage. Often triggers on `SeTcbPrivilege` or `SeProfileSingleProcessPrivilege`. Very noisy if not filtered, but useful for detecting token manipulation or credential dumping. |
+| 4674 | An operation was attempted on a privileged object | Security | Typically triggered when administrative operations occur. Useful for tracking processes requiring high privileges. |
+| 4703 | A user right was adjusted | Security | Indicates privilege assignment or token manipulation. Useful for tracking thread token alterations, such as `RevertToSelf` operations or token impersonation. |
 
 ## Kerberos Authentication
 
