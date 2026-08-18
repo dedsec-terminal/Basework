@@ -4,6 +4,9 @@
 
 ---
 
+## Fundamentals
+A Process ID (PID) is a unique numerical identifier assigned by the operating system to an active process, while a Parent Process ID (PPID) refers to the PID of the process that spawned it. The PID/PPID relationship establishes a parent-child hierarchy that is critical for understanding process ancestry. Process ancestry matters because it reveals the execution context and origin of a program; anomalous parent-child relationships (e.g., a command shell spawned by a word processor) are primary indicators of compromise or malicious behavior.
+
 ## 1. How Process Trees Are Built
 
 A process tree is a directed graph of parent-child relationships reconstructed from PID/PPID pairs recorded at process creation time. The core fields are:
@@ -172,7 +175,7 @@ winlogon.exe
 
 ## 3. Suspicious Process Chains
 
-The following patterns are trained recognition targets for SOC analysts. Each is explained in terms of why it is suspicious — not as a how-to.
+The following patterns represent known anomalous or malicious process behavior. Each is explained in terms of why it is suspicious. No operational instruction for generating these chains is provided.
 
 ### Office application spawning a shell
 
@@ -307,35 +310,6 @@ LOLBins (Living Off the Land Binaries) are legitimate Windows binaries that atta
 
 ---
 
-## 6. Analyst Tier Responsibilities in Process Tree Triage
-
-These are functional descriptions of how process tree work is typically divided. Individual organizations vary.
-
-**L1 — Flag and escalate**
-
-Identifies an anomalous parent-child pair (e.g., `winword.exe` → `cmd.exe`) in EDR or SIEM alert context. Documents: the full process chain as observed, the hostname and user account, the alert source and rule that fired, and the initial timeline. Escalates if the chain matches a known-suspicious pattern (Office→shell, svchost without `-k`, PPID inconsistency) without attempting deep command-line decoding.
-
-**L2 — Pivot and enrich**
-
-Takes the escalated chain and pivots into:
-- Full command-line arguments for every process in the chain
-- Network connections correlated to the suspicious process (Sysmon Event ID 3, or EDR network telemetry)
-- File writes by the suspicious process (Sysmon Event ID 11)
-- Registry modifications (Sysmon Event IDs 12/13)
-- Hash lookups against threat intelligence (VirusTotal, internal TI)
-- Parent process timeline — was the parent legitimate before this chain started?
-
-L2 determines whether the chain is a true positive, a false positive, or requires memory analysis.
-
-**L3 — Full reconstruction**
-
-When L2 confirms a true positive or cannot rule one out:
-- Full ancestry reconstruction across the entire investigation window, not just the flagged process
-- Timeline correlation across multiple hosts if lateral movement is suspected
-- Memory analysis (`psscan`, VAD examination, string extraction from suspicious memory regions) to identify injected code, hollowed processes, or hidden processes
-- Attribution of the full attack chain to a tactic/technique sequence
-- Containment and evidence preservation recommendations
-
----
-
-*See also: [Windows Event IDs](07-windows-event-ids.md) for 4688 and 4689 detail · [Sysmon Event IDs](08-sysmon-event-ids.md) for Event ID 1, 8, 10, 25 detail · [MITRE ATT&CK Quick Map](13-mitre-attack-quick-map.md) for all technique IDs referenced here.*
+## Further Reading
+* [Sysmon Documentation (Microsoft Learn)](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
+* [Event 4688: A new process has been created (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4688)

@@ -1,8 +1,11 @@
 # Windows File Types Reference
 
-**Scope:** SOC analyst reference. Detection-oriented. No working exploit or payload code.
+**Scope:** File types reference. No exploit or payload code is included.
 
 ---
+
+## Fundamentals
+The Portable Executable (PE) format is the standard data structure that encapsulates information necessary for the Windows OS loader to manage the wrapped executable code. Windows executables share this common structure because it provides a consistent, standardized way for the operating system to map a file into memory, resolve dependencies, and execute it regardless of whether it is a `.exe`, `.dll`, or `.sys` file.
 
 ## 1. PE Format Basics
 
@@ -243,3 +246,6 @@ Detection:
 
 ---
 
+## Further Reading
+* [PE Format (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format)
+* [MITRE ATT&CK: Masquerading (T1036)](https://attack.mitre.org/techniques/T1036/)

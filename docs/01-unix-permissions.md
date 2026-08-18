@@ -2,6 +2,10 @@
 
 ---
 
+## Fundamentals
+
+Permission systems exist to isolate users and processes from each other, enforcing the principle of least privilege in multi-user environments. By ensuring that users and applications only have the access they need to perform their duties, permissions prevent unauthorized data access, modification, and accidental or malicious system compromise.
+
 ## 1. The rwx / Owner-Group-Other Model
 
 Every file and directory has three permission sets applied in order: **owner**, **group**, and **other** (world). Each set contains three bits: **r** (read), **w** (write), **x** (execute). Meaning differs between files and directories.
@@ -283,3 +287,9 @@ drwxrwx---  deploy  www-data  /var/www/html/uploads/
 
 ---
 
+## Further Reading
+
+*   [chmod(1) - Linux manual page](https://man7.org/linux/man-pages/man1/chmod.1.html)
+*   [chattr(1) - Linux manual page](https://man7.org/linux/man-pages/man1/chattr.1.html)
+*   [acl(5) - Linux manual page](https://man7.org/linux/man-pages/man5/acl.5.html)
+*   [MITRE ATT&CK: File and Directory Permissions Modification](https://attack.mitre.org/techniques/T1222/)

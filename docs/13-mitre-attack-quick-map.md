@@ -1,8 +1,13 @@
-# 13 — MITRE ATT&CK Quick Map
+# 13 - MITRE ATT&CK Quick Map
 
-Cross-reference index of every ATT&CK technique cited in this repository, organized by tactic. Use this table to locate the relevant document for a given technique ID, or to identify which techniques are covered in a given document.
+Cross-reference index of every ATT&CK technique cited in this repository, organized by tactic.
 
-> **Note on versioning:** Technique IDs use the current sub-technique numbering introduced in ATT&CK v7. Legacy IDs (e.g., T1085 for Rundll32, T1086 for PowerShell) are deprecated and must not be used in new detection rule authoring. This table reflects IDs verified in August 2026.
+> **Note on versioning:** Technique IDs use the current sub-technique numbering introduced in ATT&CK v7. Legacy IDs (e.g., T1085 for Rundll32, T1086 for PowerShell) are deprecated. This table reflects IDs verified in August 2026.
+
+---
+
+## Fundamentals
+The MITRE ATT&CK (Adversarial Tactics, Techniques, and Common Knowledge) framework is a globally accessible knowledge base of adversary tactics and techniques based on real-world observations. It provides a structured taxonomy for understanding and describing cyber adversary behavior.
 
 ---
 
@@ -36,7 +41,7 @@ Cross-reference index of every ATT&CK technique cited in this repository, organi
 | T1547.001 | Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder | docs 06, 10 |
 | T1547.009 | Boot or Logon Autostart Execution: Shortcut Modification | docs 03, 06 |
 | T1197 | BITS Jobs | doc 06 |
-| T1546.003 | Event Triggered Execution: Windows Management Instrumentation Event Subscription | doc 08 (Sysmon Event IDs 19/20/21) |
+| T1546.003 | Event Triggered Execution: Windows Management Instrumentation Event Subscription | doc 08 |
 
 ---
 
@@ -69,7 +74,7 @@ Cross-reference index of every ATT&CK technique cited in this repository, organi
 
 | Technique ID | Technique Name | Referenced In |
 |--------------|----------------|---------------|
-| T1140 | Deobfuscate/Decode Files or Information | doc 06 (certutil -decode) |
+| T1140 | Deobfuscate/Decode Files or Information | doc 06 |
 
 ---
 
@@ -90,6 +95,12 @@ No techniques from this repository are currently mapped to the Lateral Movement 
 | Technique ID | Technique Name | Referenced In |
 |--------------|----------------|---------------|
 | T1105 | Ingress Tool Transfer | doc 06 |
-| T1197 | BITS Jobs | doc 06 (also listed under Persistence; BITS Jobs serve dual C2/persistence roles) |
+| T1197 | BITS Jobs | doc 06 |
 
-> **Placement note for T1105:** In ATT&CK, T1105 (Ingress Tool Transfer) is correctly categorized under the Command and Control tactic. It appears in this repository primarily in the context of `certutil` being used to download or decode payloads; that usage is dual-purpose (C2 staging and decode). The technique is listed here under Command and Control per the ATT&CK framework definition.
+> **Placement note for T1105:** In ATT&CK, T1105 (Ingress Tool Transfer) is categorized under the Command and Control tactic. It appears in this repository primarily in the context of downloading or decoding payloads.
+
+---
+
+## Further Reading
+- [MITRE ATT&CK Enterprise Matrix](https://attack.mitre.org/tactics/enterprise/)
+- [MITRE ATT&CK Tactics Overview](https://attack.mitre.org/tactics/enterprise/)

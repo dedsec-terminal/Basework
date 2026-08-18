@@ -1,8 +1,21 @@
 # DLL Types and Loading Reference
 
-**Scope:** SOC analyst reference. Detection-oriented. No working injection or exploit code.
+**Scope:** DLL types and loading reference. No injection or exploit code is included.
 
 ---
+
+## Fundamentals
+A Dynamic-Link Library (DLL) is a module that contains functions and data that can be used by another module (application or DLL). Shared libraries exist to promote code reuse and improve memory efficiency; the OS can load a single copy of a DLL into memory and share its physical pages across multiple processes. A DLL is not a process itself; it is loaded into the virtual address space of a host process and executed by the calling thread.
+
+**Common System DLLs:**
+| DLL | Description |
+|-----|-------------|
+| `kernel32.dll` | Exposes core Windows functions like memory and process management. |
+| `ntdll.dll` | The lowest-layer user-mode DLL; acts as the gateway to the Windows kernel. |
+| `user32.dll` | Handles user interface components, window management, and input. |
+| `gdi32.dll` | Provides Graphics Device Interface functions for rendering graphics and text. |
+| `advapi32.dll` | Handles advanced core Windows APIs like Registry, service management, and security. |
+| `ws2_32.dll` | Implements the Windows Sockets (Winsock) API for network communication. |
 
 ## 1. DLL Types
 
@@ -216,3 +229,7 @@ Reflective loading is a deliberate design choice to evade file-based detection. 
 
 ---
 
+## Further Reading
+* [Dynamic-Link Libraries (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-libraries)
+* [Dynamic-Link Library Search Order (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
+* [MITRE ATT&CK: Hijack Execution Flow: DLL Search Order Hijacking (T1574.001)](https://attack.mitre.org/techniques/T1574/001/)

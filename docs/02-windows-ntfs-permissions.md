@@ -2,6 +2,10 @@
 
 ---
 
+## Fundamentals
+
+Permission systems exist to isolate users and processes from each other, enforcing the principle of least privilege in multi-user environments. By ensuring that users and applications only have the access they need to perform their duties, permissions prevent unauthorized data access, modification, and accidental or malicious system compromise.
+
 ## 1. NTFS Permission Model
 
 NTFS uses an Access Control List (ACL) model. Each secured object (file, directory, registry key, etc.) has a **Discretionary ACL (DACL)** containing zero or more **Access Control Entries (ACEs)**. Each ACE specifies a security principal (user or group SID), an access mask (what operations are permitted), whether the ACE is Allow or Deny, and inheritance flags.
@@ -238,3 +242,9 @@ icacls C:\App\Config\credentials.xml
 
 ---
 
+## Further Reading
+
+*   [Access Control Lists - Win32 apps | Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists)
+*   [icacls | Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls)
+*   [Get-Acl (Microsoft.PowerShell.Security) - PowerShell | Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-acl)
+*   [MITRE ATT&CK: File and Directory Permissions Modification](https://attack.mitre.org/techniques/T1222/)

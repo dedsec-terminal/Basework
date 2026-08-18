@@ -1,8 +1,11 @@
 # Threads and Processes Reference
 
-**Scope:** SOC analyst reference. Detection-oriented. No working exploit code.
+**Scope:** Threads and processes reference. No exploit code is included.
 
 ---
+
+## Fundamentals
+Fundamentally, a process is an isolated container that provides a dedicated virtual address space and resources for executing a program, while a thread is the actual schedulable unit of execution within that process. A process does not execute code itself; instead, it provides the environment for its threads, which execute the instructions and share the process's memory space and handles.
 
 ## 1. Process vs Thread Fundamentals
 
@@ -200,3 +203,6 @@ Sysinternals **Process Explorer** and **Process Hacker / System Informer** provi
 
 ---
 
+## Further Reading
+* [About Processes and Threads (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/procthread/processes-and-threads)
+* [MITRE ATT&CK: Process Injection (T1055)](https://attack.mitre.org/techniques/T1055/)
