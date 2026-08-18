@@ -2,7 +2,7 @@
 
 ## Fundamentals
 
-Process management and logging form the core of Linux system observability. Processes represent executing instances of programs, while logging mechanisms capture historical events across the operating system and applications. (For Windows equivalent concepts, refer to `06-process-tree-construction.md`).
+Process management and logging form the core of Linux system observability. Processes represent executing instances of programs, while logging mechanisms capture historical events across the operating system and applications. (For Windows equivalent concepts, refer to `process-tree-construction.md`).
 
 ### PID and PPID
 Every process is assigned a unique Process ID (PID). Processes are created using the `fork()` or `clone()` system calls, establishing a parent-child relationship. The creating process is the parent, and its PID is recorded as the Parent Process ID (PPID) of the child. Process tree analysis relies on mapping these PID/PPID relationships.

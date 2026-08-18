@@ -30,7 +30,7 @@ Windows records authentication activity via Event ID 4624, classifying logons by
 - **Type 5 (Service)**: A service logon, used by services configured to run under a specific account.
 - **Type 10 (RemoteInteractive)**: A remote logon via Remote Desktop Protocol (RDP).
 
-For event correlation regarding Kerberos and NTLM activity, refer to [07-windows-event-ids.md](file:///d:/Basework/docs/07-windows-event-ids.md).
+For event correlation regarding Kerberos and NTLM activity, refer to [windows-event-ids.md](file:///d:/Basework/docs/windows-event-ids.md).
 
 ## Further Reading
 

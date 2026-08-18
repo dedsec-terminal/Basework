@@ -63,4 +63,4 @@ Each persistence mechanism has a predictable manifestation in the process tree. 
 - [Registry Hives (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives)
 - [T1547.001: Registry Run Keys / Startup Folder (MITRE ATT&CK)](https://attack.mitre.org/techniques/T1547/001/)
 
-*Cross-reference: [06 - Process Tree Construction](06-process-tree-construction.md)*
+*Cross-reference: [06 - Process Tree Construction](process-tree-construction.md)*

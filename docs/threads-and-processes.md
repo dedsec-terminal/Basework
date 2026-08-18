@@ -137,7 +137,7 @@ The absence of a direct telemetry event for `QueueUserAPC` is a known detection 
 
 ## 4. Process Hollowing — T1055.012
 
-Covered in detail in [DLL Types and Loading](04-dll-types-and-loading.md). The following summarizes artifacts specific to thread and process analysis.
+Covered in detail in [DLL Types and Loading](dll-types-and-loading.md). The following summarizes artifacts specific to thread and process analysis.
 
 ### Thread context modification
 

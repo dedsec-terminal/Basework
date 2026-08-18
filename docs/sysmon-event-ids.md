@@ -53,7 +53,7 @@ System Monitor (Sysmon) is a Windows system service and device driver that, once
 
 Process tree reconstruction requires correlating multiple Sysmon events to establish parent-child relationships, injection chains, and execution timelines. The four event IDs most directly relevant to this task are 1, 8, 10, and 25.
 
-See [`docs/06-process-tree-construction.md`](06-process-tree-construction.md) for the full reconstruction methodology. The summary below describes each event's role.
+See [`docs/process-tree-construction.md`](process-tree-construction.md) for the full reconstruction methodology. The summary below describes each event's role.
 
 ### Event ID 1 — Process Creation (`ProcessCreate`)
 
@@ -96,7 +96,7 @@ Introduced in Sysmon v13.0. Detects process hollowing and process herpaderping �
 
 In a process tree, Event ID 25 indicates that the process represented by an Event ID 1 record may no longer be executing its original image. The `ProcessGuid` in Event ID 25 links back to the Event ID 1 record for the affected process. This breaks the assumption that `Image` in an Event ID 1 record accurately describes what is executing — a process tree reconstructed without accounting for Event ID 25 may misattribute activity.
 
-Cross-reference: [`docs/06-process-tree-construction.md`](06-process-tree-construction.md)
+Cross-reference: [`docs/process-tree-construction.md`](process-tree-construction.md)
 
 ---
 

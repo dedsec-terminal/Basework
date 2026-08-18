@@ -20,7 +20,7 @@ Windows logging architecture uses logical channels to organize event records gen
 | System | `System` | Varies by source; 104 (log clear), 7036 (service state) | System events, service start/stop, driver load, hardware, kernel |
 | Application | `Application` | Varies by source | Application-level events; varies widely by software |
 | Windows PowerShell (Operational) | `Microsoft-Windows-PowerShell/Operational` | 4103, 4104, 4105, 4106 | Script block logging, module logging, pipeline execution |
-| Sysmon | `Microsoft-Windows-Sysmon/Operational` | 1–29, 255 | Process creation, network, registry, file, injection detection (see `docs/08-sysmon-event-ids.md`) |
+| Sysmon | `Microsoft-Windows-Sysmon/Operational` | 1–29, 255 | Process creation, network, registry, file, injection detection (see `docs/sysmon-event-ids.md`) |
 | Windows Defender | `Microsoft-Windows-Windows Defender/Operational` | 1006, 1007, 1008, 1116, 1117, 1121 | Malware detections, quarantine actions, behavior block |
 | Task Scheduler | `Microsoft-Windows-TaskScheduler/Operational` | 106, 140, 141, 200, 201 | Task registration, modification, deletion, execution start/end |
 | WMI Activity | `Microsoft-Windows-WMI-Activity/Operational` | 5857, 5858, 5860, 5861 | WMI provider loads, query activity, subscription activity |
@@ -33,8 +33,8 @@ Windows logging architecture uses logical channels to organize event records gen
 
 ## Related Documents
 
-- [`docs/07-windows-event-ids.md`](07-windows-event-ids.md) — Security log event ID reference (Logon, Account Management, Kerberos, NTLM, PowerShell, Log Tampering)
-- [`docs/08-sysmon-event-ids.md`](08-sysmon-event-ids.md) — Full Sysmon event ID reference with process tree reconstruction notes
+- [`docs/windows-event-ids.md`](windows-event-ids.md) — Security log event ID reference (Logon, Account Management, Kerberos, NTLM, PowerShell, Log Tampering)
+- [`docs/sysmon-event-ids.md`](sysmon-event-ids.md) — Full Sysmon event ID reference with process tree reconstruction notes
 
 ---
 

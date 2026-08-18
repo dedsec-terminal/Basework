@@ -26,7 +26,7 @@ Task configuration files are standard XML documents adhering to the Task Schedul
 ### Persistence Mechanism
 Scheduled tasks represent a common mechanism for execution and persistence. By registering a task configured to execute a payload upon system boot or user logon, execution is achieved across system restarts without requiring interactive user involvement. The use of native tools (`schtasks.exe` or COM interfaces) blends into legitimate administrative activity.
 
-For related context, see [13-mitre-attack-quick-map.md](file:///d:/Basework/docs/13-mitre-attack-quick-map.md) (T1053) and [10-registry-hives-and-persistence.md](file:///d:/Basework/docs/10-registry-hives-and-persistence.md).
+For related context, see [mitre-attack-quick-map.md](file:///d:/Basework/docs/mitre-attack-quick-map.md) (T1053) and [registry-hives-and-persistence.md](file:///d:/Basework/docs/registry-hives-and-persistence.md).
 
 ### Event IDs
 Monitoring Task Scheduler involves several Security log events when auditing is enabled:

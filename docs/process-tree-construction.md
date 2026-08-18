@@ -1,6 +1,6 @@
 # Process Tree Construction
 
-**Cross-references:** [Windows Event IDs](07-windows-event-ids.md) · [Sysmon Event IDs](08-sysmon-event-ids.md) · [MITRE ATT&CK Quick Map](13-mitre-attack-quick-map.md)
+**Cross-references:** [Windows Event IDs](windows-event-ids.md) · [Sysmon Event IDs](sysmon-event-ids.md) · [MITRE ATT&CK Quick Map](mitre-attack-quick-map.md)
 
 ---
 
