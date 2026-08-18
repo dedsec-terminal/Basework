@@ -1,3 +1,5 @@
+# Windows Scheduled Tasks
+
 ## Fundamentals
 
 Task Scheduler is a native Windows component that enables the automated execution of tasks at predefined times or in response to specific events. The architecture relies on the Task Scheduler service (`schedule` service) which manages the execution environment and task registration.

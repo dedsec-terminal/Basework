@@ -1,4 +1,4 @@
-# 07 - Windows Security Event IDs
+# Windows Security Event IDs
 
 **Scope:** Windows Security log and related channels.
 

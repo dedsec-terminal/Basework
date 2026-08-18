@@ -1,4 +1,4 @@
-# 09 - Event ID Ranges by Log Source — Quick Lookup
+# Event ID Ranges by Log Source — Quick Lookup
 
 **Purpose:** Place an unfamiliar Event ID in context by identifying its likely source channel. Use this table to map event IDs to their likely source channel.
 

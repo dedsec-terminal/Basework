@@ -1,3 +1,5 @@
+# Linux Processes and Logging
+
 ## Fundamentals
 
 Process management and logging form the core of Linux system observability. Processes represent executing instances of programs, while logging mechanisms capture historical events across the operating system and applications. (For Windows equivalent concepts, refer to `06-process-tree-construction.md`).

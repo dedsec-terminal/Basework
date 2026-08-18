@@ -1,4 +1,4 @@
-# 10 - Registry Hives and Persistence
+# Registry Hives and Persistence
 
 ---
 

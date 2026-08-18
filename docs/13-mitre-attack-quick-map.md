@@ -1,4 +1,4 @@
-# 13 - MITRE ATT&CK Quick Map
+# MITRE ATT&CK Quick Map
 
 Cross-reference index of every ATT&CK technique cited in this repository, organized by tactic.
 

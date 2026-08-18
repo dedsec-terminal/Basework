@@ -1,3 +1,5 @@
+# Linux Filesystem
+
 ## Fundamentals
 
 The Filesystem Hierarchy Standard (FHS) defines the directory structure and directory contents in Linux distributions. It ensures predictable locations for system files, executables, configuration, and state data. A standard hierarchical structure facilitates administration, software installation, and system security analysis.

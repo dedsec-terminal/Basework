@@ -1,4 +1,4 @@
-# 12 - HTTP Status Codes
+# HTTP Status Codes
 
 ---
 

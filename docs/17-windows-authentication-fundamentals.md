@@ -1,3 +1,5 @@
+# Windows Authentication Fundamentals
+
 ## Fundamentals
 
 Authentication validates identity, whereas authorization determines the access rights granted to that identity. In Windows environments, authentication is managed by a subsystem consisting of several core components:

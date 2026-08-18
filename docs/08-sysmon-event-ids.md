@@ -1,4 +1,4 @@
-# 08 - Sysmon Event IDs
+# Sysmon Event IDs
 
 **Scope:** Microsoft Sysinternals Sysmon, schema 4.90/4.91. Log channel: `Microsoft-Windows-Sysmon/Operational`.
 
