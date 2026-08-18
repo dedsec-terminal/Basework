@@ -15,6 +15,7 @@ The MITRE ATT&CK (Adversarial Tactics, Techniques, and Common Knowledge) framewo
 
 | Technique ID | Technique Name | Referenced In |
 |--------------|----------------|---------------|
+| T1566 | Phishing | doc 14 |
 | T1566.001 | Phishing: Spearphishing Attachment | doc 06 |
 
 ---
@@ -31,6 +32,7 @@ The MITRE ATT&CK (Adversarial Tactics, Techniques, and Common Knowledge) framewo
 | T1218.010 | System Binary Proxy Execution: Regsvr32 | doc 06 |
 | T1218.011 | System Binary Proxy Execution: Rundll32 | docs 03, 06 |
 | T1620 | Reflective Code Loading | docs 04, 05 |
+| T1053 | Scheduled Task/Job | doc 16 |
 
 ---
 
@@ -42,6 +44,7 @@ The MITRE ATT&CK (Adversarial Tactics, Techniques, and Common Knowledge) framewo
 | T1547.009 | Boot or Logon Autostart Execution: Shortcut Modification | docs 03, 06 |
 | T1197 | BITS Jobs | doc 06 |
 | T1546.003 | Event Triggered Execution: Windows Management Instrumentation Event Subscription | doc 08 |
+| T1053 | Scheduled Task/Job | doc 16 |
 
 ---
 
@@ -51,6 +54,7 @@ The MITRE ATT&CK (Adversarial Tactics, Techniques, and Common Knowledge) framewo
 |--------------|----------------|---------------|
 | T1548.001 | Abuse Elevation Control Mechanism: Setuid and Setgid | doc 01 |
 | T1134.004 | Access Token Manipulation: Parent PID Spoofing | docs 05, 06 |
+| T1053 | Scheduled Task/Job | doc 16 |
 
 ---
 
