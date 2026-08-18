@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Basework Docs Viewer</title>
+  <title>Basework Docs</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <link rel="stylesheet" href="css/style.css" />
   <style>
-    /* Custom Markdown Rendering Styles (Tailwind prose replacement) */
+    /* Custom Markdown Rendering Styles */
     .markdown-body {
       font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
-      font-size: 0.875rem; /* text-sm */
+      font-size: 0.875rem;
       line-height: 1.6;
-      color: #d1d5db; /* gray-300 */
+      color: #d1d5db;
     }
     .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
-      color: #f3f4f6; /* gray-100 */
+      color: #f3f4f6;
       font-weight: 700;
       margin-top: 1.5rem;
       margin-bottom: 1rem;
-      border-bottom: 1px solid #374151; /* gray-700 */
+      border-bottom: 1px solid #374151;
       padding-bottom: 0.25rem;
     }
     .markdown-body h1 { font-size: 1.5rem; }
@@ -30,21 +30,19 @@
     .markdown-body a { color: #60a5fa; text-decoration: none; }
     .markdown-body a:hover { text-decoration: underline; }
     .markdown-body strong { color: #f9fafb; font-weight: 700; }
-    
     .markdown-body ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
     .markdown-body ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1rem; }
     .markdown-body li { margin-bottom: 0.25rem; }
-    
     .markdown-body code {
-      background-color: #1f2937; /* gray-800 */
+      background-color: #1f2937;
       padding: 0.125rem 0.25rem;
       border-radius: 0.25rem;
-      color: #93c5fd; /* blue-300 */
+      color: #93c5fd;
       font-size: 0.8em;
     }
     .markdown-body pre {
-      background-color: #111827; /* gray-900 */
-      border: 1px solid #374151; /* gray-700 */
+      background-color: #111827;
+      border: 1px solid #374151;
       padding: 1rem;
       border-radius: 0.25rem;
       overflow-x: auto;
@@ -53,10 +51,8 @@
     .markdown-body pre code {
       background-color: transparent;
       padding: 0;
-      color: #e5e7eb; /* gray-200 */
+      color: #e5e7eb;
     }
-    
-    /* GFM Tables */
     .markdown-body table {
       width: 100%;
       border-collapse: collapse;
@@ -64,7 +60,7 @@
       font-size: 0.8rem;
     }
     .markdown-body th {
-      background-color: #1f2937; /* gray-800 */
+      background-color: #1f2937;
       color: #f3f4f6;
       font-weight: 600;
       text-align: left;
@@ -73,178 +69,186 @@
     }
     .markdown-body td {
       padding: 0.5rem;
-      border: 1px solid #374151; /* gray-700 */
+      border: 1px solid #374151;
       color: #d1d5db;
     }
     .markdown-body tr:nth-child(even) {
-      background-color: #111827; /* gray-900 */
+      background-color: #111827;
     }
-    
     .markdown-body blockquote {
-      border-left: 4px solid #4b5563; /* gray-600 */
+      border-left: 4px solid #4b5563;
       padding-left: 1rem;
-      color: #9ca3af; /* gray-400 */
+      color: #9ca3af;
       margin-bottom: 1rem;
       font-style: italic;
     }
   </style>
 </head>
-<body class="bg-gray-950 text-gray-200 min-h-screen font-mono flex flex-col md:flex-row">
+<body class="bg-gray-950 text-gray-200 min-h-screen font-mono p-6 lg:p-12">
 
-  <!-- Sidebar -->
-  <aside class="w-full md:w-80 bg-gray-900 border-r border-gray-800 flex-shrink-0 flex flex-col h-screen overflow-y-auto">
-    <div class="p-6 border-b border-gray-800">
-      <a href="index.html" class="text-gray-500 text-sm hover:text-gray-300 block mb-3">← tools</a>
-      <h1 class="text-lg font-bold text-gray-100">Basework Docs</h1>
-      <p class="text-xs text-gray-500 mt-1">SOC Analyst Reference</p>
+  <div class="max-w-4xl mx-auto">
+    <!-- Header Controls -->
+    <div class="mb-8 flex items-center justify-between border-b border-gray-800 pb-4">
+      <div>
+        <h1 class="text-xl font-bold text-gray-100">Basework Docs Viewer</h1>
+        <div class="text-xs text-gray-500 mt-1">SOC Analyst Reference</div>
+      </div>
+      
+      <!-- Back / Navigation Controls -->
+      <div class="flex gap-4">
+        <button id="btn-back" class="hidden px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-200 text-sm rounded border border-gray-700 transition-colors">
+          ← Back to List
+        </button>
+        <a href="index.html" class="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-gray-400 text-sm rounded border border-gray-800 transition-colors">
+          Tools Home
+        </a>
+      </div>
     </div>
-    <nav class="flex-1 p-4" id="nav-menu">
-      <div class="text-xs text-gray-500 uppercase tracking-widest mb-3 ml-2">Documents</div>
-      <ul id="doc-list" class="space-y-1 text-sm text-gray-400">
-        <!-- populated by JS -->
-      </ul>
-    </nav>
-  </aside>
 
-  <!-- Main Content -->
-  <main class="flex-1 p-6 lg:p-12 overflow-y-auto h-screen bg-gray-950">
-    <div id="loading" class="text-gray-500 text-sm hidden">Loading document...</div>
-    <div id="error-box" class="text-red-400 bg-red-950 border border-red-900 p-4 rounded hidden mb-4 text-sm"></div>
+    <!-- Error / Loading -->
+    <div id="status-msg" class="text-gray-500 text-sm mb-4">Initializing viewer...</div>
     
-    <div id="content" class="markdown-body max-w-4xl">
-      <!-- markdown rendered here -->
-      <p class="text-gray-500 italic mt-10">Select a document from the sidebar to begin.</p>
+    <!-- View 1: List of Documents -->
+    <div id="view-list" class="hidden">
+      <p class="text-sm text-gray-400 mb-6">Select a document to view its contents.</p>
+      <div id="doc-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Rendered by JS -->
+      </div>
     </div>
-  </main>
+
+    <!-- View 2: Rendered Document -->
+    <div id="view-doc" class="hidden">
+      <div id="content" class="markdown-body">
+        <!-- Markdown rendered here -->
+      </div>
+    </div>
+  </div>
 
   <script>
-    // Enable GFM (GitHub Flavored Markdown) in marked.js to ensure tables render properly
-    marked.use({
-      gfm: true,
-      breaks: true
-    });
+    marked.use({ gfm: true, breaks: true });
 
-    const DOCS = [
-      { file: "01-unix-permissions.md", title: "Unix Permissions" },
-      { file: "02-windows-ntfs-permissions.md", title: "Windows NTFS Permissions" },
-      { file: "03-windows-file-types.md", title: "Windows File Types" },
-      { file: "04-dll-types-and-loading.md", title: "DLL Types and Loading" },
-      { file: "05-threads-and-processes.md", title: "Threads and Processes" },
-      { file: "06-process-tree-construction.md", title: "Process Tree Construction" },
-      { file: "07-windows-event-ids.md", title: "Windows Security Event IDs" },
-      { file: "08-sysmon-event-ids.md", title: "Sysmon Event IDs" },
-      { file: "09-event-id-ranges-by-source.md", title: "Event ID Ranges by Source" },
-      { file: "10-registry-hives-and-persistence.md", title: "Registry Hives and Persistence" },
-      { file: "11-ports-and-protocols.md", title: "Ports and Protocols" },
-      { file: "12-http-status-codes.md", title: "HTTP Status Codes" },
-      { file: "13-mitre-attack-quick-map.md", title: "MITRE ATT&CK Quick Map" }
+    const FILES = [
+      "01-unix-permissions.md",
+      "02-windows-ntfs-permissions.md",
+      "03-windows-file-types.md",
+      "04-dll-types-and-loading.md",
+      "05-threads-and-processes.md",
+      "06-process-tree-construction.md",
+      "07-windows-event-ids.md",
+      "08-sysmon-event-ids.md",
+      "09-event-id-ranges-by-source.md",
+      "10-registry-hives-and-persistence.md",
+      "11-ports-and-protocols.md",
+      "12-http-status-codes.md",
+      "13-mitre-attack-quick-map.md"
     ];
 
-    const listEl = document.getElementById('doc-list');
-    const contentEl = document.getElementById('content');
-    const loadingEl = document.getElementById('loading');
-    const errorEl = document.getElementById('error-box');
-    let currentActiveLink = null;
+    const CACHE = {}; // Store { title: string, markdown: string }
 
-    // Initialize sidebar
-    DOCS.forEach(doc => {
-      const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = '#' + doc.file;
-      a.className = 'block px-2 py-1.5 rounded hover:bg-gray-800 hover:text-gray-200 transition-colors cursor-pointer';
-      a.textContent = doc.title;
-      
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        window.location.hash = doc.file; // Update URL hash
-        loadDoc(doc.file, a);
-      });
-      
-      li.appendChild(a);
-      listEl.appendChild(li);
+    const viewList = document.getElementById('view-list');
+    const viewDoc = document.getElementById('view-doc');
+    const gridEl = document.getElementById('doc-grid');
+    const contentEl = document.getElementById('content');
+    const statusEl = document.getElementById('status-msg');
+    const btnBack = document.getElementById('btn-back');
+
+    btnBack.addEventListener('click', () => {
+      window.location.hash = '';
+      showList();
     });
 
-    async function loadDoc(filename, linkElement) {
-      // UI State
-      if (currentActiveLink) {
-        currentActiveLink.classList.remove('bg-gray-800', 'text-gray-100', 'font-medium');
-      }
-      if (linkElement) {
-        linkElement.classList.add('bg-gray-800', 'text-gray-100', 'font-medium');
-        currentActiveLink = linkElement;
-      }
-
-      contentEl.innerHTML = '';
-      errorEl.classList.add('hidden');
-      loadingEl.classList.remove('hidden');
-
+    async function initialize() {
       try {
-        // Fetch from relative path
-        const response = await fetch('../docs/' + filename);
-        if (!response.ok) {
-          throw new Error('Failed to load ' + filename + ' (HTTP ' + response.status + ')');
-        }
-        let markdownText = await response.text();
+        statusEl.textContent = 'Fetching documents...';
         
-        // Handle internal markdown links (e.g. [doc](08-sysmon-event-ids.md) -> link to viewer)
-        // We replace local .md links to use the hash router of this viewer
-        markdownText = markdownText.replace(/href="([^"]+\.md)"/g, (match, p1) => {
-            if (!p1.startsWith('http') && !p1.startsWith('/')) {
-                return `href="#${p1}"`;
-            }
-            return match;
+        // Fetch all markdown files to extract their H1 titles
+        await Promise.all(FILES.map(async (filename) => {
+          const res = await fetch(`../docs/${filename}`);
+          if (!res.ok) throw new Error(`Failed to load ${filename}`);
+          const text = await res.text();
+          
+          // Parse first H1 (# Title)
+          const match = text.match(/^#\s+(.+)$/m);
+          const title = match ? match[1].trim() : filename;
+          
+          CACHE[filename] = { title, markdown: text };
+        }));
+
+        // Build the list view
+        FILES.forEach(filename => {
+          const card = document.createElement('a');
+          card.href = `#${filename}`;
+          card.className = 'block p-4 border border-gray-800 bg-gray-900 rounded hover:border-gray-500 transition-colors cursor-pointer';
+          
+          const titleEl = document.createElement('div');
+          titleEl.className = 'text-gray-200 font-semibold mb-1';
+          titleEl.textContent = CACHE[filename].title;
+          
+          const fileEl = document.createElement('div');
+          fileEl.className = 'text-xs text-gray-500 font-mono';
+          fileEl.textContent = filename;
+          
+          card.appendChild(titleEl);
+          card.appendChild(fileEl);
+          gridEl.appendChild(card);
         });
-        
-        // Render using marked.js
-        contentEl.innerHTML = marked.parse(markdownText);
-        
-        // Hook up hash-based internal links that were just rendered
-        const internalLinks = contentEl.querySelectorAll('a[href^="#"]');
-        internalLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                const targetFile = link.getAttribute('href').substring(1);
-                const targetSidebarLink = Array.from(listEl.querySelectorAll('a')).find(a => a.getAttribute('href') === '#' + targetFile);
-                if (targetSidebarLink) {
-                    e.preventDefault();
-                    window.location.hash = targetFile;
-                    loadDoc(targetFile, targetSidebarLink);
-                }
-            });
-        });
+
+        statusEl.classList.add('hidden');
+        handleRoute();
 
       } catch (err) {
-        errorEl.textContent = err.message;
-        errorEl.classList.remove('hidden');
-      } finally {
-        loadingEl.classList.add('hidden');
+        statusEl.textContent = `Error: ${err.message}`;
+        statusEl.classList.replace('text-gray-500', 'text-red-400');
       }
     }
 
-    // Handle direct link with hash
-    window.addEventListener('DOMContentLoaded', () => {
-      const initialHash = window.location.hash.substring(1);
-      if (initialHash) {
-        const targetLink = Array.from(listEl.querySelectorAll('a')).find(a => a.getAttribute('href') === '#' + initialHash);
-        if (targetLink) {
-          loadDoc(initialHash, targetLink);
-        } else {
-          // Fallback to first doc
-          loadDoc(DOCS[0].file, listEl.querySelector('a'));
-        }
-      } else {
-        // Default to first document on load
-        loadDoc(DOCS[0].file, listEl.querySelector('a'));
-      }
-    });
+    function showList() {
+      viewDoc.classList.add('hidden');
+      btnBack.classList.add('hidden');
+      viewList.classList.remove('hidden');
+      contentEl.innerHTML = '';
+      document.title = "Basework Docs";
+    }
 
-    // Handle browser back/forward buttons
-    window.addEventListener('hashchange', () => {
-      const hash = window.location.hash.substring(1);
-      if (hash) {
-        const targetLink = Array.from(listEl.querySelectorAll('a')).find(a => a.getAttribute('href') === '#' + hash);
-        if (targetLink) loadDoc(hash, targetLink);
+    function showDoc(filename) {
+      if (!CACHE[filename]) {
+        showList();
+        return;
       }
-    });
+      
+      const docData = CACHE[filename];
+      
+      // Handle internal relative markdown links
+      let processedMd = docData.markdown.replace(/href="([^"]+\.md)"/g, (match, p1) => {
+          if (!p1.startsWith('http') && !p1.startsWith('/')) {
+              return `href="#${p1}"`;
+          }
+          return match;
+      });
+
+      contentEl.innerHTML = marked.parse(processedMd);
+      
+      viewList.classList.add('hidden');
+      viewDoc.classList.remove('hidden');
+      btnBack.classList.remove('hidden');
+      document.title = `${docData.title} — Basework Docs`;
+      
+      window.scrollTo(0, 0);
+    }
+
+    function handleRoute() {
+      const hash = window.location.hash.substring(1);
+      if (hash && CACHE[hash]) {
+        showDoc(hash);
+      } else {
+        showList();
+      }
+    }
+
+    window.addEventListener('hashchange', handleRoute);
+    
+    // Start application
+    initialize();
   </script>
 </body>
 </html>
