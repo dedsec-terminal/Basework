@@ -4,6 +4,8 @@ Quick-reference knowledge base for SOC L1/L2/L3 analysts. Intended use: open dur
 
 **Scope:** Defensive and detection reference only. No exploit code, no working injection payloads, no offensive tooling. All ATT&CK mappings, event IDs, and technique descriptions are explained at the detection and identification level.
 
+**Live Version:** [View the interactive tools and markdown renderer hosted on GitHub Pages](https://dedsec-terminal.github.io/Basework/tools/index.html).
+
 ---
 
 ## Table of Contents
