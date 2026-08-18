@@ -216,4 +216,3 @@ Reflective loading is a deliberate design choice to evade file-based detection. 
 
 ---
 
-*Document version: initial. Review against current MITRE ATT&CK framework version for technique ID accuracy.*

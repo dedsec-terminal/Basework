@@ -283,4 +283,3 @@ drwxrwx---  deploy  www-data  /var/www/html/uploads/
 
 ---
 
-*Last updated: 2026-08-18*

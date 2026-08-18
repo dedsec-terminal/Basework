@@ -238,4 +238,3 @@ icacls C:\App\Config\credentials.xml
 
 ---
 
-*Last updated: 2026-08-18*

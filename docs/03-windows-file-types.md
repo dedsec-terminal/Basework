@@ -243,4 +243,3 @@ Detection:
 
 ---
 
-*Document version: initial. Review against current MITRE ATT&CK framework version for technique ID accuracy.*

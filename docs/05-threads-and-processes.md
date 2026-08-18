@@ -200,4 +200,3 @@ Sysinternals **Process Explorer** and **Process Hacker / System Informer** provi
 
 ---
 
-*Document version: initial. Review against current MITRE ATT&CK framework version for technique ID accuracy. The `EPROCESS.ImageFileName` truncation behavior and PEB structure offsets are documented for x64 Windows 10/11; verify against specific OS version when performing kernel structure analysis.*
