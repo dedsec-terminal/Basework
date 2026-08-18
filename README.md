@@ -8,7 +8,7 @@ Understanding permissions, file types, process relationships, and event log iden
 
 **Scope:** This is a defensive and detection reference. It does not contain exploit code, working injection payloads, or offensive tooling. All ATT&CK mappings, event IDs, and technique descriptions are documented solely at the detection and identification level.
 
-**Live Version:** [View the interactive tools and markdown renderer hosted on GitHub Pages](https://dedsec-terminal.github.io/Basework/tools/index.html).
+**Live Version:** [View the interactive tools and Knowledge Base](https://dedsec-terminal.github.io/Basework/tools/index.html).
 
 ---
 
@@ -16,28 +16,28 @@ Understanding permissions, file types, process relationships, and event log iden
 
 ### Reference Docs
 
-| # | File | Topic |
-|---|------|-------|
-| 01 | [Unix Permissions](docs/01-unix-permissions.md) | rwx model, octal table, setuid/setgid/sticky, POSIX ACLs, extended attrs, web-root baselines |
-| 02 | [Windows NTFS Permissions](docs/02-windows-ntfs-permissions.md) | NTFS permission model, inheritance, icacls/Get-Acl, common misconfigs |
-| 03 | [Windows File Types](docs/03-windows-file-types.md) | PE format basics, common extensions, abuse patterns |
-| 04 | [DLL Types and Loading](docs/04-dll-types-and-loading.md) | DLL types, search order, side-loading, injection techniques at detection level |
-| 05 | [Threads and Processes](docs/05-threads-and-processes.md) | Thread vs process, remote threads, APC injection, process hollowing — detection artifacts |
-| 06 | [Process Tree Construction](docs/06-process-tree-construction.md) | PID/PPID relationships, expected Windows process tree, suspicious chains, command-line analysis, and LOLBin reference |
-| 07 | [Windows Event IDs](docs/07-windows-event-ids.md) | Security event ID reference grouped by category |
-| 08 | [Sysmon Event IDs](docs/08-sysmon-event-ids.md) | Sysmon event ID reference, schema 4.90/4.91 |
-| 09 | [Event ID Ranges by Source](docs/09-event-id-ranges-by-source.md) | Quick lookup: ID range → log source |
-| 10 | [Registry Hives and Persistence](docs/10-registry-hives-and-persistence.md) | The five hives, persistence keys, process tree connection |
-| 11 | [Ports and Protocols](docs/11-ports-and-protocols.md) | Common ports with detection relevance notes |
-| 12 | [HTTP Status Codes](docs/12-http-status-codes.md) | Full 1xx–5xx reference with security annotations |
-| 13 | [MITRE ATT&CK Quick Map](docs/13-mitre-attack-quick-map.md) | Cross-reference index: techniques mapped to ATT&CK IDs |
+| #   | File                                                                        | Topic                                                                                                                 |
+| --- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 01  | [Unix Permissions](docs/01-unix-permissions.md)                             | rwx model, octal table, setuid/setgid/sticky, POSIX ACLs, extended attrs, web-root baselines                          |
+| 02  | [Windows NTFS Permissions](docs/02-windows-ntfs-permissions.md)             | NTFS permission model, inheritance, icacls/Get-Acl, common misconfigs                                                 |
+| 03  | [Windows File Types](docs/03-windows-file-types.md)                         | PE format basics, common extensions, abuse patterns                                                                   |
+| 04  | [DLL Types and Loading](docs/04-dll-types-and-loading.md)                   | DLL types, search order, side-loading, injection techniques at detection level                                        |
+| 05  | [Threads and Processes](docs/05-threads-and-processes.md)                   | Thread vs process, remote threads, APC injection, process hollowing — detection artifacts                             |
+| 06  | [Process Tree Construction](docs/06-process-tree-construction.md)           | PID/PPID relationships, expected Windows process tree, suspicious chains, command-line analysis, and LOLBin reference |
+| 07  | [Windows Event IDs](docs/07-windows-event-ids.md)                           | Security event ID reference grouped by category                                                                       |
+| 08  | [Sysmon Event IDs](docs/08-sysmon-event-ids.md)                             | Sysmon event ID reference, schema 4.90/4.91                                                                           |
+| 09  | [Event ID Ranges by Source](docs/09-event-id-ranges-by-source.md)           | Quick lookup: ID range → log source                                                                                   |
+| 10  | [Registry Hives and Persistence](docs/10-registry-hives-and-persistence.md) | The five hives, persistence keys, process tree connection                                                             |
+| 11  | [Ports and Protocols](docs/11-ports-and-protocols.md)                       | Common ports with detection relevance notes                                                                           |
+| 12  | [HTTP Status Codes](docs/12-http-status-codes.md)                           | Full 1xx–5xx reference with security annotations                                                                      |
+| 13  | [MITRE ATT&CK Quick Map](docs/13-mitre-attack-quick-map.md)                 | Cross-reference index: techniques mapped to ATT&CK IDs                                                                |
 
 ### Interactive Tools
 
-| Tool | Description |
-|------|-------------|
-| [Permission Calculator](tools/permissions.html) | Unix rwx/octal toggle with symbolic string, octal, and description outputs |
-| [Process Tree Viewer](tools/process-tree.html) | Example trees (normal boot, Office macro chain, PPID spoofing) with ATT&CK ID mapping |
+| Tool                                            | Description                                                                           |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [Permission Calculator](tools/permissions.html) | Unix rwx/octal toggle with symbolic string, octal, and description outputs            |
+| [Process Tree Viewer](tools/process-tree.html)  | Example trees (normal boot, Office macro chain, PPID spoofing) with ATT&CK ID mapping |
 
 ---
 
